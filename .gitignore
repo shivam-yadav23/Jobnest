@@ -1,0 +1,9 @@
+.env
+.DS_Store
+.idea/
+.vscode/
+*.iml
+target/
+node_modules/
+.next/
+test-output.txt

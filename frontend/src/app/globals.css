@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --c-page: #ffffff;
+  --c-surface: #ffffff;
+  --c-soft: #eef1f7;
+  --c-ink: #10234a;
+  --c-muted: #4d5b78;
+  --c-line: #cfd6e4;
+  --c-board: #ffcb05;
+  --c-on-board: #10234a;
+  --c-action: #10234a;
+  --c-on-action: #ffffff;
+  --c-apply: #1557d6;
+  --c-apply-edge: #0b3a96;
+  --c-safe: #0b7040;
+  --c-soon: #a84a00;
+  --c-urgent: #c4161c;
+  --c-closed: #5b6476;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-page: #0b1733;
+  --c-surface: #13224a;
+  --c-soft: #182a58;
+  --c-ink: #eef2fb;
+  --c-muted: #a9b6d3;
+  --c-line: #2f4275;
+  --c-board: #ffcb05;
+  --c-on-board: #10234a;
+  --c-action: #ffcb05;
+  --c-on-action: #10234a;
+  --c-apply: #2566e8;
+  --c-apply-edge: #123f9e;
+  --c-safe: #0c7d48;
+  --c-soon: #b85300;
+  --c-urgent: #d42a30;
+  --c-closed: #5f6c8c;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-soft: var(--c-soft);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-board: var(--c-board);
+  --color-on-board: var(--c-on-board);
+  --color-action: var(--c-action);
+  --color-on-action: var(--c-on-action);
+  --color-apply: var(--c-apply);
+  --color-safe: var(--c-safe);
+  --color-soon: var(--c-soon);
+  --color-urgent: var(--c-urgent);
+  --color-closed: var(--c-closed);
+  --font-sans: var(--font-anek), "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", Mangal, system-ui,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--c-page);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    line-height: 1.15;
+    font-weight: 750;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-ink);
+    outline-offset: 2px;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--c-line);
+  border-radius: 0.375rem;
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+
+.sheet {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: none;
+  height: min(88dvh, 46rem);
+  max-height: none;
+  border-radius: 1rem 1rem 0 0;
+  transition:
+    translate 220ms ease-out,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+  translate: 0 100%;
+}
+
+.sheet[open] {
+  translate: 0 0;
+}
+
+@starting-style {
+  .sheet[open] {
+    translate: 0 100%;
+  }
+}
+
+.sheet::backdrop {
+  background: rgb(5 12 30 / 0.6);
+}
+
+.skeleton {
+  background: var(--c-soft);
+  border-radius: 0.25rem;
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

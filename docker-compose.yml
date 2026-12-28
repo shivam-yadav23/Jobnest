@@ -1,0 +1,48 @@
+name: jobnest
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: jobnest
+      POSTGRES_USER: jobnest
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-jobnest}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobnest -d jobnest"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://postgres:5432/jobnest
+      DB_USERNAME: jobnest
+      DB_PASSWORD: ${DB_PASSWORD:-jobnest}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:?Copy .env.example to .env and set ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Copy .env.example to .env and set ADMIN_PASSWORD}
+      BOT_API_KEY: ${BOT_API_KEY:-}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8080
+      SITE_URL: ${SITE_URL:-http://localhost:${WEB_PORT:-3000}}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres-data:

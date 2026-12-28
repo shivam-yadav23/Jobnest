@@ -1,0 +1,37 @@
+import "server-only";
+import { cache } from "react";
+import type { FilterMeta, JobDetail, JobPage } from "@/types/job";
+import { type JobFilters, NO_FILTERS, toQueryString } from "./filters";
+
+export const API_URL = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
+export const JOBS_TAG = "jobs";
+const CACHE_SECONDS = 60;
+const TIMEOUT_MS = 8000;
+
+async function request<T>(path: string, revalidate: number): Promise<T | null> {
+  const response = await fetch(`${API_URL}${path}`, {
+    next: { revalidate, tags: [JOBS_TAG] },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`The API answered ${response.status} for ${path}`);
+  return response.json() as Promise<T>;
+}
+
+async function requireData<T>(path: string, revalidate = CACHE_SECONDS): Promise<T> {
+  const data = await request<T>(path, revalidate);
+  if (data === null) throw new Error(`The API has no ${path}`);
+  return data;
+}
+
+export function searchJobs(filters: Partial<JobFilters>, size = 20, cached = false): Promise<JobPage> {
+  const query = new URLSearchParams(toQueryString({ ...NO_FILTERS, ...filters }));
+  query.set("size", String(size));
+  return requireData<JobPage>(`/api/jobs?${query}`, cached ? CACHE_SECONDS : 0);
+}
+
+export const getJob = cache((slug: string): Promise<JobDetail | null> =>
+  request<JobDetail>(`/api/jobs/${encodeURIComponent(slug)}`, CACHE_SECONDS),
+);
+
+export const getFilterMeta = cache((): Promise<FilterMeta> => requireData<FilterMeta>("/api/meta/filters"));
