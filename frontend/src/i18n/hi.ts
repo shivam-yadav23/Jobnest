@@ -117,6 +117,7 @@ export const hi: Dictionary = {
   pageOf: (page, total) => `पेज ${page} / ${total}`,
 
   keyFacts: "मुख्य जानकारी",
+  whoCanApply: "कौन आवेदन कर सकता है",
   post: "पद",
   ageLimit: "आयु सीमा",
   ageRange: (min, max) => `${min} से ${max} वर्ष`,
@@ -159,7 +160,7 @@ export const hi: Dictionary = {
   contact: "संपर्क",
   disclaimer: "अस्वीकरण",
   privacy: "गोपनीयता नीति",
-  footerText: "Naukriwale नौकरी की सूचनाएं एक जगह दिखाता है। यह सरकारी वेबसाइट नहीं है। हर जानकारी आधिकारिक साइट पर जांचें।",
+  copyright: (year, site, owner) => `© ${year} ${site}. स्वामी: ${owner}. सर्वाधिकार सुरक्षित।`,
   notFoundTitle: "यह पेज नहीं मिला",
   notFoundText: "लिंक पुराना या गलत हो सकता है। नौकरी को खोजकर देखें।",
   errorTitle: "नौकरियां लोड नहीं हो सकीं",

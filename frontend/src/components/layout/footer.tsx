@@ -1,7 +1,7 @@
-import { Info } from "lucide-react";
 import Link from "next/link";
 import { getText } from "@/i18n/server";
-import { SITE_NAME } from "@/lib/site";
+import { todayInIndia } from "@/lib/dates";
+import { OWNER, SITE_NAME } from "@/lib/site";
 
 export async function Footer() {
   const { t } = await getText();
@@ -15,11 +15,7 @@ export async function Footer() {
   return (
     <footer className="mt-16 border-t border-line bg-footer">
       <div className="wrap py-8">
-        <p className="flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3.5">
-          <Info className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-          {t.footerText}
-        </p>
-        <div className="mt-5 flex flex-col gap-x-6 gap-y-2 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-x-6 gap-y-2 md:flex-row md:items-center md:justify-between">
           <p className="font-heading text-xl font-extrabold tracking-tight">{SITE_NAME}</p>
           <ul className="flex flex-wrap gap-x-6">
             {links.map((link) => (
@@ -31,6 +27,7 @@ export async function Footer() {
             ))}
           </ul>
         </div>
+        <p className="mt-4 border-t border-line pt-4 text-sm text-muted">{t.copyright(todayInIndia().slice(0, 4), SITE_NAME, OWNER)}</p>
       </div>
     </footer>
   );

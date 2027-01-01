@@ -117,6 +117,7 @@ export const en = {
   pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
 
   keyFacts: "Key facts",
+  whoCanApply: "Who can apply",
   post: "Post",
   ageLimit: "Age limit",
   ageRange: (min: number, max: number) => `${min} to ${max} years`,
@@ -159,7 +160,7 @@ export const en = {
   contact: "Contact",
   disclaimer: "Disclaimer",
   privacy: "Privacy policy",
-  footerText: "Naukriwale collects job notices in one place. It is not a government website. Verify every detail on the official site.",
+  copyright: (year: string, site: string, owner: string): string => `© ${year} ${site}. Owned by ${owner}. All rights reserved.`,
   notFoundTitle: "We could not find this page",
   notFoundText: "The link may be old or mistyped. Search for the job instead.",
   errorTitle: "Jobs could not be loaded",

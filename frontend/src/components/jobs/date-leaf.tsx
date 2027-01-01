@@ -20,13 +20,13 @@ const SIZE = {
     day: "text-3xl",
     status: "mt-1.5 text-xs sm:text-[0.8125rem]",
   },
-  large: {
-    width: "w-28",
-    box: "h-26 rounded-2xl",
-    month: "text-base",
-    label: "text-[0.9375rem]",
-    day: "text-5xl",
-    status: "mt-2 text-base",
+  hero: {
+    width: "w-20 rounded-2xl bg-week px-1 py-3 md:w-28 md:py-4",
+    box: "",
+    month: "text-[0.8125rem] md:text-base",
+    label: "text-[0.6875rem] md:text-[0.9375rem]",
+    day: "text-3xl md:text-5xl",
+    status: "mt-1.5 text-xs md:mt-2 md:text-base",
   },
 };
 
@@ -48,7 +48,7 @@ export function DateLeaf({ date, today, size = "normal" }: Props) {
     <div className={`shrink-0 self-start text-center ${look.width}`}>
       <span className="sr-only">{spoken}</span>
       <div aria-hidden="true">
-        <div className={`flex flex-col items-center justify-center gap-1 ${look.box} ${color.box}`}>
+        <div className={`flex flex-col items-center justify-center gap-1 ${look.box} ${size === "hero" ? "" : color.box}`}>
           <span
             className={`leading-tight font-bold whitespace-nowrap ${color.month} ${
               date === null ? look.label : `uppercase tracking-wide ${look.month}`

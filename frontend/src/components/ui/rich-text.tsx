@@ -1,39 +1,70 @@
 import type { ReactNode } from "react";
+import { type Block, parseBlocks } from "@/lib/rich-text";
 
-const NUMBERED = /^\d+[.)]\s+/;
-const BULLET = /^[-*•]\s+/;
+interface Props {
+  text: string;
+  columns: [string, string];
+}
 
-export function RichText({ text }: { text: string }) {
+export function RichText({ text, columns }: Props) {
   return (
-    <div className="max-w-[70ch] space-y-4">
-      {text
-        .split(/\n{2,}/)
-        .filter((block) => block.trim())
-        .map((block, index) => (
-          <Block key={index} lines={block.split("\n").filter((line) => line.trim())} />
-        ))}
+    <div className="space-y-3">
+      {parseBlocks(text).map((block, index) => (
+        <div key={index}>{render(block, columns)}</div>
+      ))}
     </div>
   );
 }
 
-function Block({ lines }: { lines: string[] }): ReactNode {
-  if (lines.every((line) => NUMBERED.test(line))) {
+function render(block: Block, columns: Props["columns"]): ReactNode {
+  if (block.type === "table") {
     return (
-      <ol className="list-decimal space-y-2 pl-6 marker:font-bold">
-        {lines.map((line, index) => (
-          <li key={index}>{line.replace(NUMBERED, "")}</li>
+      <table className="mb-4 w-full border-collapse">
+        <thead className="bg-soft text-sm text-muted">
+          <tr>
+            <th scope="col" className="rounded-l-lg px-3 py-2 text-left font-semibold">
+              {columns[0]}
+            </th>
+            <th scope="col" className="rounded-r-lg px-3 py-2 text-right font-semibold">
+              {columns[1]}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map(([name, count], index) => (
+            <tr key={index} className="border-b border-line">
+              <td className="px-3 py-2.5 break-words">{name}</td>
+              <td className="px-3 py-2.5 text-right font-heading text-lg leading-none font-extrabold tabular-nums">{count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+  if (block.type === "steps") {
+    return (
+      <ol className="space-y-3.5">
+        {block.items.map((item, index) => (
+          <li key={index} className="flex gap-3.5">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-badge font-heading text-sm font-extrabold text-white dark:bg-hero-chip">
+              {index + 1}
+            </span>
+            <span className="max-w-[70ch] min-w-0 pt-1 break-words">{item}</span>
+          </li>
         ))}
       </ol>
     );
   }
-  if (lines.every((line) => BULLET.test(line))) {
+  if (block.type === "list") {
     return (
-      <ul className="list-disc space-y-2 pl-6">
-        {lines.map((line, index) => (
-          <li key={index}>{line.replace(BULLET, "")}</li>
+      <ul className="max-w-[70ch] list-disc space-y-1.5 pl-5 marker:text-link">
+        {block.items.map((item, index) => (
+          <li key={index} className="break-words">
+            {item}
+          </li>
         ))}
       </ul>
     );
   }
-  return <p className="whitespace-pre-line">{lines.join("\n")}</p>;
+  return <p className="max-w-[70ch] break-words whitespace-pre-line">{block.text}</p>;
 }

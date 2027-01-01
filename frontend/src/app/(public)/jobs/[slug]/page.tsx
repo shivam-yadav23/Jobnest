@@ -20,6 +20,8 @@ import { SITE_URL } from "@/lib/site";
 import { toSummary } from "@/lib/summary";
 import type { JobDetail } from "@/types/job";
 
+const CARD = "rounded-2xl border border-line bg-surface";
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -60,93 +62,89 @@ export default async function JobPage({ params }: Props) {
       <JsonLd data={breadcrumbData(job)} />
       <RecordView job={toSummary(job)} />
 
-      <nav aria-label={t.breadcrumb} className="flex flex-wrap gap-x-2 text-base">
-        <Link href="/jobs" className="flex min-h-11 items-center underline underline-offset-4">
-          {t.allJobs}
-        </Link>
-        <span className="flex items-center" aria-hidden="true">
-          /
-        </span>
-        <Link
-          href={jobsHref({ category: [job.category.code] })}
-          className="flex min-h-11 items-center underline underline-offset-4"
-        >
-          {localName(job.category, language)}
-        </Link>
-      </nav>
-
-      <header className="mt-2 flex items-start gap-4 md:gap-6">
-        <div className="md:hidden">
-          <DateLeaf date={job.lastDate} today={today} />
-        </div>
-        <div className="max-md:hidden">
-          <DateLeaf date={job.lastDate} today={today} size="large" />
-        </div>
-        <div className="min-w-0">
-          <h1 className="text-[1.75rem] leading-[1.1] font-extrabold break-words md:text-5xl">{job.title}</h1>
-          <p className="mt-1.5 text-lg md:text-xl">{job.organisation}</p>
-          <p className="mt-1 text-base text-muted">{t.postedOn(date(indiaDate(job.publishedAt)))}</p>
+      <header className="flex items-start gap-3.5 rounded-3xl border border-transparent bg-hero p-4 text-hero-ink sm:p-6 md:gap-6 lg:p-9 dark:border-line">
+        <DateLeaf date={job.lastDate} today={today} size="hero" />
+        <div className="min-w-0 flex-1">
+          <nav aria-label={t.breadcrumb} className="-mt-2.5 flex flex-wrap gap-x-2 text-hero-muted">
+            <Link href="/jobs" className="flex min-h-11 items-center underline underline-offset-4">
+              {t.allJobs}
+            </Link>
+            <span className="flex items-center" aria-hidden="true">
+              /
+            </span>
+            <Link
+              href={jobsHref({ category: [job.category.code] })}
+              className="flex min-h-11 items-center underline underline-offset-4"
+            >
+              {localName(job.category, language)}
+            </Link>
+          </nav>
+          <h1 className="text-[1.625rem] leading-[1.15] font-extrabold break-words md:text-[2.625rem]">{job.title}</h1>
+          <p className="mt-1.5 text-lg leading-snug font-semibold text-week-link md:text-xl">{job.organisation}</p>
+          <div className="mt-5 flex flex-wrap gap-3 max-lg:hidden">
+            {!isClosed && <ApplyLink job={job} t={t} className="px-6 text-lg" />}
+            {job.officialNotificationUrl && <NotificationLink url={job.officialNotificationUrl} t={t} />}
+            <SaveButton job={toSummary(job)} variant="full" />
+          </div>
         </div>
       </header>
 
       {isClosed && (
-        <div className="mt-6 rounded-md border-l-8 border-closed bg-soft px-4 py-3">
+        <div className="mt-4 rounded-md border-l-8 border-closed bg-soft px-4 py-3">
           <h2 className="text-lg">{t.closedTitle}</h2>
           <p>{job.lastDate && urgencyOf(job.lastDate, today) === "closed" ? t.closedText(date(job.lastDate)) : t.closedTextNoDate}</p>
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        {!isClosed && (
-          <span className="max-lg:hidden">
-            <ApplyLink job={job} t={t} className="px-8 text-xl" />
-          </span>
-        )}
-        <span className={isClosed ? "" : "max-lg:hidden"}>
-          <SaveButton job={toSummary(job)} variant="full" />
-        </span>
-        {job.officialNotificationUrl && (
-          <OutsideLink
-            href={job.officialNotificationUrl}
-            t={t}
-            className="border-2 border-ink font-semibold hover:bg-soft max-lg:w-full"
-            icon={<FileText className="size-5" aria-hidden="true" />}
-          >
-            {t.openNotification}
-          </OutsideLink>
-        )}
-      </div>
-      <p className="mt-3 text-base text-muted">{t.verify}</p>
-
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
-        <div className="min-w-0 space-y-10">
-          <KeyFacts job={job} t={t} language={language} action={isClosed ? null : <ApplyPanel job={job} t={t} />} />
-          <section>
-            <h2 className="mb-3 text-2xl">{t.aboutThisJob}</h2>
-            <RichText text={job.description} />
-          </section>
+      <div className="mt-4 grid gap-4 lg:mt-5 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-5">
+        <div className="min-w-0 space-y-4">
+          <KeyFacts job={job} t={t} />
+          <Section title={t.whoCanApply}>
+            <ul className="flex flex-wrap gap-2">
+              {job.qualifications.map((item) => (
+                <li key={item.code} className="rounded-lg bg-soft px-3.5 py-1.5 font-semibold">
+                  {localName(item, language)}
+                </li>
+              ))}
+            </ul>
+          </Section>
+          <Section title={t.aboutThisJob}>
+            <RichText text={job.description} columns={[t.post, t.vacancies]} />
+          </Section>
           {job.howToApply && (
-            <section>
-              <h2 className="mb-3 text-2xl">{t.howToApply}</h2>
-              <RichText text={job.howToApply} />
-            </section>
+            <Section title={t.howToApply}>
+              <RichText text={job.howToApply} columns={[t.post, t.vacancies]} />
+            </Section>
           )}
         </div>
-        <aside className="max-lg:order-first lg:space-y-10">
-          <section>
-            <h2 className="mb-3 text-2xl">{t.importantDates}</h2>
-            <dl className="border-y-2 border-ink">
-              {job.startDate && <DateRow label={t.startDate} value={date(job.startDate)} />}
+        <aside className="max-lg:order-first lg:sticky lg:space-y-4 lg:top-24">
+          <section aria-label={t.importantDates} className={`${CARD} p-4 lg:p-5`}>
+            <dl className="divide-y divide-line">
               <DateRow label={t.lastDate} value={job.lastDate ? date(job.lastDate) : t.openUntilFilled} />
+              {job.startDate && <DateRow label={t.startDate} value={date(job.startDate)} />}
+              <DateRow label={t.state} value={localName(job.state, language)} />
             </dl>
+            <div className="mt-3 space-y-3">
+              {!isClosed && (
+                <div className="max-lg:hidden">
+                  <ApplyLink job={job} t={t} className="w-full text-lg" />
+                  <p className="mt-3 text-center text-sm text-muted">{t.opensSite(hostOf(job.applyUrl))}</p>
+                </div>
+              )}
+              {job.officialNotificationUrl && (
+                <NotificationLink url={job.officialNotificationUrl} t={t} className="w-full lg:hidden" />
+              )}
+              <p className="text-sm text-muted">{t.verify}</p>
+              <p className="text-sm text-muted">{t.postedOn(date(indiaDate(job.publishedAt)))}</p>
+            </div>
           </section>
-          <section className="max-lg:hidden">
+          <section className={`${CARD} p-5 max-lg:hidden`}>
             <Share job={job} t={t} />
           </section>
         </aside>
       </div>
 
-      <section className="mt-10 lg:hidden">
+      <section className={`${CARD} mt-4 p-4 lg:hidden`}>
         <Share job={job} t={t} />
       </section>
 
@@ -180,12 +178,25 @@ function ApplyLink({ job, t, className }: { job: JobDetail; t: Dictionary; class
   );
 }
 
-function ApplyPanel({ job, t }: { job: JobDetail; t: Dictionary }) {
+function NotificationLink({ url, t, className = "" }: { url: string; t: Dictionary; className?: string }) {
   return (
-    <>
-      <ApplyLink job={job} t={t} className="min-h-15 w-full text-xl" />
-      <p className="mt-3.5 text-center text-base">{t.opensSite(hostOf(job.applyUrl))}</p>
-    </>
+    <OutsideLink
+      href={url}
+      t={t}
+      className={`border-2 border-ink font-semibold hover:bg-soft ${className}`}
+      icon={<FileText className="size-5" aria-hidden="true" />}
+    >
+      {t.openNotification}
+    </OutsideLink>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className={`${CARD} p-4 sm:p-6`}>
+      <h2 className="mb-3 text-[1.375rem]">{title}</h2>
+      {children}
+    </section>
   );
 }
 
@@ -213,7 +224,7 @@ function OutsideLink({ href, t, className, icon, children }: {
 function Share({ job, t }: { job: JobDetail; t: Dictionary }) {
   return (
     <>
-      <h2 className="mb-3 text-2xl">{t.share}</h2>
+      <h2 className="mb-3 text-lg">{t.share}</h2>
       <ShareButtons url={`${SITE_URL}/jobs/${job.slug}`} title={job.title} organisation={job.organisation} />
     </>
   );
@@ -221,7 +232,7 @@ function Share({ job, t }: { job: JobDetail; t: Dictionary }) {
 
 function DateRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-line py-3 last:border-0">
+    <div className="flex justify-between gap-3 py-2.5 text-[0.9375rem] first:pt-0">
       <dt className="text-muted">{label}</dt>
       <dd className="text-right font-semibold">{value}</dd>
     </div>
