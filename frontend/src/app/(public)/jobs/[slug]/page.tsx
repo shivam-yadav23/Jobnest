@@ -125,12 +125,6 @@ export default async function JobPage({ params }: Props) {
               <DateRow label={t.state} value={localName(job.state, language)} />
             </dl>
             <div className="mt-3 space-y-3">
-              {!isClosed && (
-                <div className="max-lg:hidden">
-                  <ApplyLink job={job} t={t} className="w-full text-lg" />
-                  <p className="mt-3 text-center text-sm text-muted">{t.opensSite(hostOf(job.applyUrl))}</p>
-                </div>
-              )}
               {job.officialNotificationUrl && (
                 <NotificationLink url={job.officialNotificationUrl} t={t} className="w-full lg:hidden" />
               )}
@@ -245,8 +239,4 @@ function JsonLd({ data }: { data: object }) {
 
 function indiaDate(instant: string): string {
   return todayInIndia(new Date(instant));
-}
-
-function hostOf(url: string): string {
-  return URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : url;
 }

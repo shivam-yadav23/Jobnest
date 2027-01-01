@@ -133,7 +133,6 @@ export const hi: Dictionary = {
   aboutThisJob: "इस नौकरी के बारे में",
   howToApply: "आवेदन कैसे करें",
   applyOfficial: "आधिकारिक साइट पर आवेदन करें",
-  opensSite: (site) => `${site} नए टैब में खुलेगी`,
   openNotification: "आधिकारिक सूचना खोलें",
   opensNewTab: "नए टैब में खुलेगा",
   verify: "आवेदन करने या कोई शुल्क देने से पहले आधिकारिक साइट पर जानकारी ज़रूर जांचें।",

@@ -133,7 +133,6 @@ export const en = {
   aboutThisJob: "About this job",
   howToApply: "How to apply",
   applyOfficial: "Apply on official site",
-  opensSite: (site: string) => `Opens ${site} in a new tab`,
   openNotification: "Open official notification",
   opensNewTab: "opens in a new tab",
   verify: "Always check the details on the official site before you apply or pay any fee.",
