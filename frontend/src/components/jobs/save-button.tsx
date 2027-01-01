@@ -12,7 +12,7 @@ export function SaveButton({ job, variant = "icon" }: { job: JobSummary; variant
   const Icon = isSaved ? BookmarkCheck : Bookmark;
   const look =
     variant === "icon"
-      ? "relative z-10 -mt-2 -mr-2 size-11 rounded-md hover:bg-soft"
+      ? "relative z-10 size-11 rounded-lg border border-line hover:border-ink hover:bg-soft"
       : "min-h-13 gap-2 rounded-md border-2 border-ink px-5 font-semibold hover:bg-soft";
   return (
     <button
@@ -22,7 +22,7 @@ export function SaveButton({ job, variant = "icon" }: { job: JobSummary; variant
       onClick={() => (isSaved ? savedJobs.remove(job.slug) : savedJobs.add(toSummary(job)))}
       className={`flex shrink-0 items-center justify-center ${look}`}
     >
-      <Icon className={`size-6 ${isSaved ? "fill-board text-ink dark:text-board dark:fill-none" : ""}`} aria-hidden="true" />
+      <Icon className={`${variant === "icon" ? "size-5" : "size-6"} ${isSaved ? "fill-board text-ink dark:text-board dark:fill-none" : ""}`} aria-hidden="true" />
       {variant === "full" && <span>{isSaved ? t.savedState : t.save}</span>}
     </button>
   );

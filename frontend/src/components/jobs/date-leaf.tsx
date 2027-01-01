@@ -3,42 +3,64 @@
 import { useText } from "@/i18n/client";
 import { daysUntil, formatDate, type Urgency, urgencyOf } from "@/lib/dates";
 
-const BAND: Record<Urgency, string> = {
-  open: "bg-safe",
-  safe: "bg-safe",
-  soon: "bg-soon",
-  urgent: "bg-urgent",
-  closed: "bg-closed",
+const COLOR: Record<Urgency, { box: string; month: string; day: string; text: string }> = {
+  open: { box: "bg-soft", month: "text-link", day: "text-ink", text: "text-open-text" },
+  safe: { box: "bg-soft", month: "text-link", day: "text-ink", text: "text-safe-text" },
+  soon: { box: "bg-cream", month: "text-soon-text", day: "text-ink", text: "text-soon-text" },
+  urgent: { box: "bg-blush", month: "text-urgent-text", day: "text-urgent-text", text: "text-urgent-text" },
+  closed: { box: "bg-soft", month: "text-muted", day: "text-muted", text: "text-closed-text" },
+};
+
+const SIZE = {
+  normal: {
+    width: "w-[4.5rem] sm:w-20",
+    box: "h-[4.5rem] rounded-xl",
+    month: "text-[0.8125rem]",
+    label: "text-[0.6875rem]",
+    day: "text-3xl",
+    status: "mt-1.5 text-xs sm:text-[0.8125rem]",
+  },
+  large: {
+    width: "w-28",
+    box: "h-26 rounded-2xl",
+    month: "text-base",
+    label: "text-[0.9375rem]",
+    day: "text-5xl",
+    status: "mt-2 text-base",
+  },
 };
 
 interface Props {
   date: string | null;
   today: string;
-  size?: "normal" | "large";
+  size?: keyof typeof SIZE;
 }
 
 export function DateLeaf({ date, today, size = "normal" }: Props) {
   const { t } = useText();
-  const band = BAND[urgencyOf(date, today)];
-  const large = size === "large";
-  const month = date === null ? t.lastDate : formatDate(date, t.locale, { month: "short" });
+  const color = COLOR[urgencyOf(date, today)];
+  const look = SIZE[size];
   const status = date === null ? t.open : t.shortDaysLeft(daysUntil(date, today));
   const spoken =
     date === null ? t.openUntilFilled : `${t.lastDate}: ${formatDate(date, t.locale)}. ${t.daysLeft(daysUntil(date, today))}`;
 
   return (
-    <div className={`shrink-0 self-start text-center ${large ? "w-28" : "w-[4.75rem]"}`}>
+    <div className={`shrink-0 self-start text-center ${look.width}`}>
       <span className="sr-only">{spoken}</span>
-      <div aria-hidden="true" className="overflow-hidden rounded-md border border-line bg-surface">
-        <div className={`${band} px-1 pt-1 pb-0.5 leading-tight font-semibold text-white ${large ? "text-lg" : "text-sm"}`}>
-          {month}
+      <div aria-hidden="true">
+        <div className={`flex flex-col items-center justify-center gap-1 ${look.box} ${color.box}`}>
+          <span
+            className={`leading-tight font-bold whitespace-nowrap ${color.month} ${
+              date === null ? look.label : `uppercase tracking-wide ${look.month}`
+            }`}
+          >
+            {date === null ? t.lastDate : formatDate(date, t.locale, { month: "short" })}
+          </span>
+          <span className={`font-heading leading-none font-extrabold tabular-nums ${look.day} ${color.day}`}>
+            {date === null ? "–" : Number(date.slice(8))}
+          </span>
         </div>
-        <div className={`pt-2 pb-1 leading-none font-extrabold tabular-nums ${large ? "text-6xl" : "text-4xl"}`}>
-          {date === null ? "–" : Number(date.slice(8))}
-        </div>
-        <div className={`${band} px-0.5 pt-1 pb-0.5 leading-tight font-semibold text-white ${large ? "text-base" : "text-[0.8125rem]"}`}>
-          {status}
-        </div>
+        <div className={`leading-tight font-bold ${look.status} ${color.text}`}>{status}</div>
       </div>
     </div>
   );

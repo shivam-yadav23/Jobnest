@@ -9,7 +9,7 @@ import { useText } from "@/i18n/client";
 import { savedJobs } from "@/lib/job-store";
 import { THEME_KEY } from "@/lib/theme";
 
-const BUTTON = "flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 font-semibold hover:underline";
+const BUTTON = "flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md px-1 sm:gap-2 sm:px-2 font-semibold hover:underline";
 
 export function HeaderActions() {
   const { t, language } = useText();
@@ -50,7 +50,7 @@ export function HeaderActions() {
       >
         <span lang={language === "hi" ? "en" : "hi"}>{t.switchLanguage}</span>
       </button>
-      <button type="button" onClick={switchTheme} className={BUTTON}>
+      <button type="button" onClick={switchTheme} className={`${BUTTON} border-line sm:border`}>
         <Moon className="size-5 dark:hidden" aria-hidden="true" />
         <Sun className="hidden size-5 dark:block" aria-hidden="true" />
         <span className="sr-only dark:hidden">{t.darkMode}</span>

@@ -20,8 +20,8 @@ const TABS: { status: AdminStatus | undefined; label: string }[] = [
 ];
 
 const DATE_COLOR: Partial<Record<Urgency, string>> = {
-  urgent: "text-urgent dark:text-[#ff8a8e]",
-  soon: "text-soon dark:text-[#ffb066]",
+  urgent: "text-urgent-text",
+  soon: "text-soon-text",
 };
 
 interface Props {

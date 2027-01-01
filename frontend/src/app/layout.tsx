@@ -7,11 +7,24 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const anek = localFont({
-  src: "../fonts/anek-latin.woff2",
-  weight: "100 800",
-  variable: "--font-anek",
-  display: "swap",
+const manrope = localFont({
+  src: "../fonts/manrope-latin.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
+});
+
+const inter = localFont({
+  src: "../fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+});
+
+const hindi = localFont({
+  src: "../fonts/noto-sans-devanagari.woff2",
+  weight: "100 900",
+  variable: "--font-hindi",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -26,15 +39,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffcb05",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d2732" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const language = await getLanguage();
+  const fonts = [manrope.variable, inter.variable, language === "hi" ? hindi.variable : ""].join(" ").trim();
   return (
-    <html lang={language} className={anek.variable} suppressHydrationWarning>
+    <html lang={language} className={fonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

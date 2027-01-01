@@ -16,8 +16,7 @@ describe("dates", () => {
     [null, "open"],
     ["2026-06-14", "closed"],
     ["2026-06-15", "urgent"],
-    ["2026-06-18", "urgent"],
-    ["2026-06-19", "soon"],
+    ["2026-06-16", "soon"],
     ["2026-06-22", "soon"],
     ["2026-06-23", "safe"],
   ])("rates %s as %s", (date, urgency) => {

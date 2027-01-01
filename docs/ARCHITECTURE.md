@@ -1,4 +1,6 @@
-# JobNest: architecture plan (Phase 1)
+# Naukriwale: architecture plan
+
+The site was first called JobNest. Folder, package, cookie and database names still use `jobnest`.
 
 A free govt and private job portal for India. Visitors never log in. One admin manages jobs by hand, and a bot can be plugged in later without API changes.
 
@@ -174,8 +176,8 @@ If the bot posts an `external_ref` that already exists, it gets the existing job
 
 - **Rendering:** all public pages are server-rendered. Home, detail and filter data are cached for 60 seconds. Search results are rendered per request.
 - **Filters:** the URL is the only source of truth. A change updates the URL and the server sends new results. The address is cleaned first, so a mistyped link still opens.
-- **Small client bundle:** the job cards, filters, saved jobs, and theme and language toggles use JavaScript; the rest is plain HTML. There is one self-hosted font for English, and Hindi uses the phone's own font, because a Hindi web font would add about 250 KB. No page needs an image.
-- **Look:** the last date is the main visual. Every job carries a calendar leaf in green, amber or red. The yellow and navy come from Indian railway station boards.
+- **Small client bundle:** the job cards, filters, saved jobs, and theme and language toggles use JavaScript; the rest is plain HTML. Manrope and Inter are self-hosted. Noto Sans Devanagari (about 115 KB) loads only when the site is in Hindi. No page needs an image.
+- **Look:** navy, yellow, warm off-white and lavender, from the Figma homepage design. Every job carries a calendar leaf with its last date in green, amber or red.
 - **Layout:** sticky filter bar on desktop, bottom-sheet drawer on mobile, tap targets of at least 44px, skeleton loaders, and reduced-motion support.
 - **Hindi toggle:** switches the interface labels. The four static pages are in English for now. Job content stays in the language it was entered in.
 - **SEO:** per-page meta tags, canonical URLs, sitemap and robots. JobPosting data appears on live jobs only. Filtered search pages are kept out of the index, except single category, state and qualification pages.

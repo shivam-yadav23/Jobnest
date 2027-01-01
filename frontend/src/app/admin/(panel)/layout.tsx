@@ -12,7 +12,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   if (!(await getAdminName())) redirect("/admin/login");
   return (
     <>
-      <header className="bg-board text-on-board dark:border-b-4 dark:border-board dark:bg-page dark:text-ink">
+      <header className="border-b border-line bg-surface">
         <div className="wrap flex min-h-16 flex-wrap items-center gap-x-1">
           <Logo />
           <nav aria-label="Admin" className="ml-auto flex items-center">

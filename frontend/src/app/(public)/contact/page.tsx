@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "How to report a mistake or contact JobNest.",
+  description: "How to report a mistake or contact Naukriwale.",
   alternates: { canonical: "/contact" },
 };
 

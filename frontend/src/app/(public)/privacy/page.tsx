@@ -4,14 +4,14 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "What JobNest stores on your device and what it does not collect.",
+  description: "What Naukriwale stores on your device and what it does not collect.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
     <TextPage title="Privacy policy">
-      <p>You can use JobNest without an account, and we do not ask for your name, phone number or email.</p>
+      <p>You can use Naukriwale without an account, and we do not ask for your name, phone number or email.</p>
       <h2>What stays on your device</h2>
       <ul>
         <li>Jobs you save and jobs you viewed recently</li>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       <p>We do not use advertising or tracking cookies.</p>
       <h2>Links to other websites</h2>
       <p>
-        Official sites, WhatsApp and Telegram have their own privacy policies, which apply once you leave JobNest.
+        Official sites, WhatsApp and Telegram have their own privacy policies, which apply once you leave Naukriwale.
       </p>
       <h2>Questions</h2>
       <p>

@@ -3,7 +3,7 @@ import { TextPage } from "@/components/ui/text-page";
 
 export const metadata: Metadata = {
   title: "Disclaimer",
-  description: "JobNest is an aggregator, not a government website. Verify every detail on the official site.",
+  description: "Naukriwale is an aggregator, not a government website. Verify every detail on the official site.",
   alternates: { canonical: "/disclaimer" },
 };
 
@@ -14,7 +14,7 @@ export default function DisclaimerPage() {
         <strong>We are an aggregator. Always verify the details on the official site before you apply.</strong>
       </p>
       <p>
-        JobNest is not a government website and is not connected to any ministry, recruitment board or employer listed
+        Naukriwale is not a government website and is not connected to any ministry, recruitment board or employer listed
         here. Organisation names are used only to describe their job notices.
       </p>
       <h2>Accuracy</h2>
