@@ -9,7 +9,6 @@ import { UPDATE_PATHS, updatesHref } from "@/lib/updates";
 import type { UpdateType } from "@/types/update";
 import { UpdateList } from "./update-list";
 
-const PAGE_SIZE = 20;
 const MAX_PAGE = 10_000;
 
 export interface ListProps {
@@ -36,7 +35,7 @@ export async function updatesMetadata(type: UpdateType, props: ListProps): Promi
 
 export async function UpdatesPage({ type, props }: { type: UpdateType; props: ListProps }) {
   const [{ q, page }, { t }] = await Promise.all([readParams(props), getText()]);
-  const results = await searchUpdates({ type, q, page }, PAGE_SIZE);
+  const results = await searchUpdates({ type, q, page });
   const text = t.updates[type];
   return (
     <div className="wrap pt-6 md:pt-8">

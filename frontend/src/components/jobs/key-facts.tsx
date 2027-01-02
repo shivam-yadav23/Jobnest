@@ -7,7 +7,7 @@ export function KeyFacts({ job, t }: { job: JobDetail; t: Dictionary }) {
     { icon: Users, label: t.vacancies, value: job.vacancies === null ? t.notGiven : t.number(job.vacancies) },
     { icon: Banknote, label: t.salary, value: job.salary ?? t.notGiven },
     { icon: CalendarClock, label: t.ageLimit, value: ageText(job, t) },
-    { icon: ReceiptIndianRupee, label: t.fee, value: job.applicationFee ?? t.notGiven },
+    { icon: ReceiptIndianRupee, label: t.fee, value: job.applicationFee ? <Fee text={job.applicationFee} /> : t.notGiven },
   ];
   return (
     <section aria-labelledby="key-facts">
@@ -31,6 +31,24 @@ export function KeyFacts({ job, t }: { job: JobDetail; t: Dictionary }) {
         ))}
       </dl>
     </section>
+  );
+}
+
+/** One line per group, like "SC / ST: ₹0", becomes a bullet list. */
+function Fee({ text }: { text: string }) {
+  const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (lines.length < 2) return text;
+  return (
+    <ul className="list-disc space-y-1 pl-4 font-sans text-base marker:text-muted">
+      {lines.map((line, index) => {
+        const split = line.lastIndexOf(": ") + 1;
+        return (
+          <li key={index}>
+            <span className="font-medium">{line.slice(0, split)}</span> {line.slice(split).trim()}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

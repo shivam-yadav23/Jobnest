@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="skeleton h-14 w-full" />
       <div className="skeleton mt-4 h-11 w-full" />
       <div className="skeleton mt-8 mb-5 h-8 w-56" />
-      <JobGridSkeleton count={8} />
+      <JobGridSkeleton count={12} />
     </div>
   );
 }

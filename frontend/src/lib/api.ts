@@ -7,6 +7,8 @@ import { type JobFilters, NO_FILTERS, toQueryString } from "./filters";
 export const API_URL = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
 export const JOBS_TAG = "jobs";
 const CACHE_SECONDS = 60;
+/** Divides by 2 and 3, so a full page leaves no gap in the two or three column lists. */
+export const LIST_SIZE = 24;
 const TIMEOUT_MS = 8000;
 
 async function request<T>(path: string, revalidate: number): Promise<T | null> {
@@ -25,7 +27,7 @@ async function requireData<T>(path: string, revalidate = CACHE_SECONDS): Promise
   return data;
 }
 
-export function searchJobs(filters: Partial<JobFilters>, size = 20, cached = false): Promise<JobPage> {
+export function searchJobs(filters: Partial<JobFilters>, size = LIST_SIZE, cached = false): Promise<JobPage> {
   const query = new URLSearchParams(toQueryString({ ...NO_FILTERS, ...filters }));
   query.set("size", String(size));
   return requireData<JobPage>(`/api/jobs?${query}`, cached ? CACHE_SECONDS : 0);
@@ -37,7 +39,7 @@ export const getJob = cache((slug: string): Promise<JobDetail | null> =>
 
 export function searchUpdates(
   { type, q = "", page = 1 }: { type?: UpdateType; q?: string; page?: number },
-  size = 20,
+  size = LIST_SIZE,
 ): Promise<Page<UpdateSummary>> {
   const query = new URLSearchParams({ page: String(page), size: String(size) });
   if (type) query.set("type", type);

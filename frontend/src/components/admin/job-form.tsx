@@ -135,8 +135,8 @@ export function JobForm({ job, meta, today }: { job?: AdminJob; meta: FilterMeta
         <Field name="salary" label="Salary" hint="Example: ₹25,500 per month" optional error={errors.salary}>
           {(props) => <input {...props} defaultValue={job?.salary ?? ""} maxLength={160} />}
         </Field>
-        <Field name="applicationFee" label="Application fee" hint="Example: ₹100 (SC/ST: free)" optional error={errors.applicationFee}>
-          {(props) => <input {...props} defaultValue={job?.applicationFee ?? ""} maxLength={300} />}
+        <Field name="applicationFee" label="Application fee" hint="One group per line, like Gen / EWS / OBC: ₹500" optional error={errors.applicationFee}>
+          {(props) => <textarea {...props} rows={3} defaultValue={job?.applicationFee ?? ""} maxLength={300} />}
         </Field>
       </Group>
 
