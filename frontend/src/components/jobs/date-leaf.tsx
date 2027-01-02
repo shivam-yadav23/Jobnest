@@ -13,16 +13,16 @@ const COLOR: Record<Urgency, { box: string; month: string; day: string; text: st
 
 const SIZE = {
   normal: {
-    width: "w-[4.5rem] sm:w-20",
-    box: "h-[4.5rem] rounded-xl",
-    month: "text-[0.8125rem]",
+    width: "w-[4.5rem]",
+    box: "h-14 rounded-lg",
+    month: "text-xs",
     label: "text-[0.6875rem]",
-    day: "text-3xl",
-    status: "mt-1.5 text-xs sm:text-[0.8125rem]",
+    day: "text-2xl",
+    status: "mt-1 text-xs",
   },
   hero: {
     width: "w-20 rounded-2xl bg-week px-1 py-3 md:w-28 md:py-4",
-    box: "",
+    box: "gap-1",
     month: "text-[0.8125rem] md:text-base",
     label: "text-[0.6875rem] md:text-[0.9375rem]",
     day: "text-3xl md:text-5xl",
@@ -48,7 +48,7 @@ export function DateLeaf({ date, today, size = "normal" }: Props) {
     <div className={`shrink-0 self-start text-center ${look.width}`}>
       <span className="sr-only">{spoken}</span>
       <div aria-hidden="true">
-        <div className={`flex flex-col items-center justify-center gap-1 ${look.box} ${size === "hero" ? "" : color.box}`}>
+        <div className={`flex flex-col items-center justify-center ${look.box} ${size === "hero" ? "" : color.box}`}>
           <span
             className={`leading-tight font-bold whitespace-nowrap ${color.month} ${
               date === null ? look.label : `uppercase tracking-wide ${look.month}`
