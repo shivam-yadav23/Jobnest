@@ -55,7 +55,7 @@ export function JobGrid({ jobs, today, heading, single = false }: {
   single?: boolean;
 }) {
   return (
-    <ul className={`grid grid-cols-1 gap-3 ${single ? "" : "lg:grid-cols-2 lg:gap-4"}`}>
+    <ul className={`grid grid-cols-1 gap-3 ${single ? "" : "lg:grid-cols-2 lg:gap-4 2xl:grid-cols-3"}`}>
       {jobs.map((job) => (
         <li key={job.slug}>
           <JobCard job={job} today={today} heading={heading} />
@@ -67,7 +67,7 @@ export function JobGrid({ jobs, today, heading, single = false }: {
 
 export function JobGridSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid gap-3 lg:grid-cols-2 lg:gap-4" aria-hidden="true">
+    <div className="grid gap-3 lg:grid-cols-2 lg:gap-4 2xl:grid-cols-3" aria-hidden="true">
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="flex gap-4 rounded-lg border border-line p-4">
           <div className="skeleton h-24 w-20 shrink-0" />

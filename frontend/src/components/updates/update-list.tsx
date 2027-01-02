@@ -15,7 +15,7 @@ export async function UpdateList({ updates, compact = false }: Props) {
   const today = todayInIndia();
   const Title = compact ? "h4" : "h2";
   return (
-    <ul className={compact ? "divide-y divide-line" : "grid grid-cols-1 gap-3 lg:grid-cols-2"}>
+    <ul className={compact ? "divide-y divide-line" : "grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3"}>
       {updates.map((update) => {
         const Icon = UPDATE_ICONS[update.type];
         return (
