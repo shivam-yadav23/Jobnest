@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrowseLinks } from "@/components/home/browse-links";
 import { CategoryTiles } from "@/components/home/category-tiles";
+import { ExamUpdates } from "@/components/home/exam-updates";
 import { Hero } from "@/components/home/hero";
 import { Panel } from "@/components/home/panel";
 import { JobGrid } from "@/components/jobs/job-card";
@@ -105,6 +106,10 @@ export default async function HomePage() {
             )}
           </Panel>
         </div>
+      </Section>
+
+      <Section label={t.afterYouApply} title={t.examUpdates} text={t.examUpdatesText}>
+        <ExamUpdates />
       </Section>
 
       <Section label={t.narrowSearch} title={t.jobsThatFit}>

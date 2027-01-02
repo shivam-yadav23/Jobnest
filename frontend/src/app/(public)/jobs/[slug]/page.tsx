@@ -2,25 +2,23 @@ import { ExternalLink, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
 import { DateLeaf } from "@/components/jobs/date-leaf";
 import { JobGrid } from "@/components/jobs/job-card";
 import { KeyFacts } from "@/components/jobs/key-facts";
 import { RecordView } from "@/components/jobs/recent-jobs";
 import { SaveButton } from "@/components/jobs/save-button";
 import { ShareButtons } from "@/components/jobs/share-buttons";
+import { CARD, InfoRow, JsonLd, OutsideLink, Section } from "@/components/ui/detail";
 import { RichText } from "@/components/ui/rich-text";
 import { type Dictionary, localName } from "@/i18n";
 import { getText } from "@/i18n/server";
 import { getJob } from "@/lib/api";
 import { formatDate, todayInIndia, urgencyOf } from "@/lib/dates";
 import { jobsHref } from "@/lib/filters";
-import { breadcrumbData, jobPostingData, toJsonLd } from "@/lib/seo";
+import { breadcrumbData, jobPostingData } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { toSummary } from "@/lib/summary";
 import type { JobDetail } from "@/types/job";
-
-const CARD = "rounded-2xl border border-line bg-surface";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -120,16 +118,16 @@ export default async function JobPage({ params }: Props) {
         <aside className="max-lg:order-first lg:sticky lg:space-y-4 lg:top-24">
           <section aria-label={t.importantDates} className={`${CARD} p-4 lg:p-5`}>
             <dl className="divide-y divide-line">
-              <DateRow label={t.lastDate} value={job.lastDate ? date(job.lastDate) : t.openUntilFilled} />
-              {job.startDate && <DateRow label={t.startDate} value={date(job.startDate)} />}
-              <DateRow label={t.state} value={localName(job.state, language)} />
+              <InfoRow label={t.lastDate} value={job.lastDate ? date(job.lastDate) : t.openUntilFilled} />
+              {job.startDate && <InfoRow label={t.startDate} value={date(job.startDate)} />}
+              <InfoRow label={t.state} value={localName(job.state, language)} />
             </dl>
             <div className="mt-3 space-y-3">
               {job.officialNotificationUrl && (
                 <NotificationLink url={job.officialNotificationUrl} t={t} className="w-full lg:hidden" />
               )}
               <p className="text-sm text-muted">{t.verify}</p>
-              <p className="text-sm text-muted">{t.postedOn(date(indiaDate(job.publishedAt)))}</p>
+              <p className="text-sm text-muted">{t.postedOn(date(todayInIndia(new Date(job.publishedAt))))}</p>
             </div>
           </section>
           <section className={`${CARD} p-5 max-lg:hidden`}>
@@ -185,36 +183,6 @@ function NotificationLink({ url, t, className = "" }: { url: string; t: Dictiona
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className={`${CARD} p-4 sm:p-6`}>
-      <h2 className="mb-3 text-[1.375rem]">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function OutsideLink({ href, t, className, icon, children }: {
-  href: string;
-  t: Dictionary;
-  className: string;
-  icon: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer nofollow"
-      className={`flex min-h-13 items-center justify-center gap-2 rounded-md px-5 leading-tight ${className}`}
-    >
-      {children}
-      {icon}
-      <span className="sr-only">({t.opensNewTab})</span>
-    </a>
-  );
-}
-
 function Share({ job, t }: { job: JobDetail; t: Dictionary }) {
   return (
     <>
@@ -222,21 +190,4 @@ function Share({ job, t }: { job: JobDetail; t: Dictionary }) {
       <ShareButtons url={`${SITE_URL}/jobs/${job.slug}`} title={job.title} organisation={job.organisation} />
     </>
   );
-}
-
-function DateRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-3 py-2.5 text-[0.9375rem] first:pt-0">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-semibold">{value}</dd>
-    </div>
-  );
-}
-
-function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(data) }} />;
-}
-
-function indiaDate(instant: string): string {
-  return todayInIndia(new Date(instant));
 }

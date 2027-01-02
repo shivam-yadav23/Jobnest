@@ -1,4 +1,4 @@
-import type { JobSummary, Sector } from "./job";
+import type { JobSummary, Page, Sector } from "./job";
 
 export type AdminStatus = "DRAFT" | "LIVE" | "EXPIRED";
 
@@ -16,13 +16,7 @@ export interface AdminJob extends Omit<JobSummary, "status" | "publishedAt"> {
   updatedAt: string;
 }
 
-export interface AdminJobPage {
-  items: AdminJob[];
-  page: number;
-  size: number;
-  totalItems: number;
-  totalPages: number;
-}
+export type AdminJobPage = Page<AdminJob>;
 
 export interface JobRequest {
   title: string;

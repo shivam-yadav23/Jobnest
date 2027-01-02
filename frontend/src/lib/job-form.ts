@@ -61,6 +61,6 @@ export function canPublish(job: AdminJob, today: string): boolean {
   return job.status !== "LIVE" && (job.lastDate === null || job.lastDate >= today);
 }
 
-function isWebLink(text: string): boolean {
+export function isWebLink(text: string): boolean {
   return /^https?:\/\/\S+$/i.test(text) && URL.canParse(text);
 }

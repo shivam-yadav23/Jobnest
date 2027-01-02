@@ -115,6 +115,7 @@ category ───< job >─── state
 - **Lookup tables** for category, qualification and state hold the English and Hindi names and the display order. Adding a category is a one-row migration.
 - **Several qualifications per job** go in the `job_qualification` join table.
 - **All India** is a row in `state`, for jobs not tied to one state.
+- **Exam updates** (results, admit cards, answer keys) share one table, `exam_update`, split by `type`. An entry keeps its address once published.
 - **Partial indexes** (`WHERE status = 'LIVE'`) cover the filters and sorts, so they stay small as expired jobs pile up.
 - **"simple" text search** instead of "english". English treats "IT" as the stop word "it" and drops it, which would break "IT Officer". Prefix matching covers partial words, so "eng" finds "Engineer".
 
@@ -126,6 +127,7 @@ category ───< job >─── state
 |---|---|---|
 | GET | `/api/jobs` | search, filter, sort, page |
 | GET | `/api/jobs/{slug}` | job detail with 4 related jobs |
+| GET | `/api/updates`, `/api/updates/{slug}` | results, admit cards and answer keys (`type`, `q`, `page`, `size`) |
 | GET | `/api/meta/filters` | categories, qualifications, states and organisations with live-job counts |
 
 `/api/jobs` parameters. The website's URLs use the same names, so every search can be shared.
@@ -154,6 +156,7 @@ Public endpoints never return drafts. Lists show live jobs only. An expired job'
 | PUT | `/api/admin/jobs/{id}` | yes | no |
 | PATCH | `/api/admin/jobs/{id}/status` (publish, expire) | yes | no |
 | DELETE | `/api/admin/jobs/{id}` | yes | no |
+| all | `/api/admin/updates`, same shape as jobs (publish or move to drafts) | yes | no |
 
 If the bot posts an `external_ref` that already exists, it gets the existing job back. Errors use the standard `application/problem+json` format with per-field messages.
 
@@ -186,7 +189,7 @@ If the bot posts an `external_ref` that already exists, it gets the existing job
 
 - Lives at `/admin`, kept out of search engines. Every page checks the session on the server first.
 - The browser sends changes to `/api/admin/*` on the website, which passes them to the backend with the session cookie, CSRF token or bot key. The backend makes every permission decision.
-- A successful change clears the website's cached jobs, so visitors see it at once instead of after 60 seconds.
+- A successful change clears the website's cached jobs and exam updates, so visitors see it at once instead of after 60 seconds.
 
 ## 8. Testing
 

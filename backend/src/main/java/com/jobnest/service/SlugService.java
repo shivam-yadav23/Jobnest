@@ -3,6 +3,7 @@ package com.jobnest.service;
 import com.jobnest.repository.JobRepository;
 import java.text.Normalizer;
 import java.util.Locale;
+import java.util.function.Predicate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,10 @@ public class SlugService {
     private final JobRepository jobs;
 
     public String createSlug(String title, String organisation) {
+        return createSlug(title, organisation, jobs::existsBySlug);
+    }
+
+    public String createSlug(String title, String organisation, Predicate<String> isTaken) {
         String base = toSlug(title);
         String organisationSlug = toSlug(organisation);
         if (!("-" + base + "-").contains("-" + organisationSlug + "-")) {
@@ -26,7 +31,7 @@ public class SlugService {
             base = FALLBACK;
         }
         String slug = base;
-        for (int number = 2; jobs.existsBySlug(slug); number++) {
+        for (int number = 2; isTaken.test(slug); number++) {
             slug = base + "-" + number;
         }
         return slug;

@@ -7,7 +7,7 @@ import { canPublish } from "@/lib/job-form";
 import type { AdminJob, AdminStatus } from "@/types/admin";
 import { BUTTON } from "./styles";
 
-export function useJobAction() {
+export function useAdminAction() {
   const router = useRouter();
   const [isSending, setSending] = useState(false);
   const [isRefreshing, startRefresh] = useTransition();
@@ -34,7 +34,7 @@ export function useJobAction() {
 }
 
 export function QuickAction({ job, today }: { job: AdminJob; today: string }) {
-  const { run, error, isBusy } = useJobAction();
+  const { run, error, isBusy } = useAdminAction();
   const setStatus = (status: AdminStatus) => run("PATCH", `/jobs/${job.id}/status`, { status });
   const isLive = job.status === "LIVE";
   if (!isLive && !canPublish(job, today)) return null;
@@ -57,7 +57,7 @@ export function QuickAction({ job, today }: { job: AdminJob; today: string }) {
 }
 
 export function StatusPanel({ job, today }: { job: AdminJob; today: string }) {
-  const { run, error, isBusy } = useJobAction();
+  const { run, error, isBusy } = useAdminAction();
   const dialog = useRef<HTMLDialogElement>(null);
   const setStatus = (status: AdminStatus) => run("PATCH", `/jobs/${job.id}/status`, { status });
 

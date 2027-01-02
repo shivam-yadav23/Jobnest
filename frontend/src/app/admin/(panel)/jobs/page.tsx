@@ -1,7 +1,8 @@
-import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
+import { AdminPages } from "@/components/admin/admin-pages";
 import { Notice } from "@/components/admin/notice";
 import { QuickAction } from "@/components/admin/status-actions";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -102,25 +103,7 @@ export default async function AdminJobsPage({ searchParams }: Props) {
         </ul>
       )}
 
-      {results.totalPages > 1 && (
-        <nav aria-label="Pages" className="mt-6 flex items-center justify-center gap-3">
-          {page > 1 && (
-            <Link href={href({ status, page: page - 1 })} className={BUTTON.plain}>
-              <ChevronLeft className="size-5" aria-hidden="true" />
-              Previous
-            </Link>
-          )}
-          <span>
-            Page {page} of {results.totalPages}
-          </span>
-          {page < results.totalPages && (
-            <Link href={href({ status, page: page + 1 })} className={BUTTON.plain}>
-              Next
-              <ChevronRight className="size-5" aria-hidden="true" />
-            </Link>
-          )}
-        </nav>
-      )}
+      <AdminPages page={page} totalPages={results.totalPages} href={(target) => href({ status, page: target })} />
     </>
   );
 }

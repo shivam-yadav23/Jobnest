@@ -1,15 +1,16 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getText } from "@/i18n/server";
-import { type JobFilters, jobsHref } from "@/lib/filters";
 
 const LINK = "flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-md border border-line px-3 font-semibold hover:border-ink";
 
-export async function Pagination({ filters, totalPages }: { filters: JobFilters; totalPages: number }) {
+export async function Pagination({ page, totalPages, href }: {
+  page: number;
+  totalPages: number;
+  href: (page: number) => string;
+}) {
   const { t } = await getText();
   if (totalPages <= 1) return null;
-  const { page } = filters;
-  const href = (target: number) => jobsHref({ ...filters, page: target });
   return (
     <nav aria-label={t.pages} className="mt-8 flex flex-wrap items-center justify-center gap-2">
       {page > 1 && (

@@ -4,7 +4,7 @@ import { FilterBar } from "@/components/filters/filter-bar";
 import { FilterProvider } from "@/components/filters/filter-context";
 import { ActiveFilters, KeywordSearch, Results } from "@/components/filters/results";
 import { JobGrid } from "@/components/jobs/job-card";
-import { Pagination } from "@/components/jobs/pagination";
+import { Pagination } from "@/components/ui/pagination";
 import { getText } from "@/i18n/server";
 import { getFilterMeta, searchJobs } from "@/lib/api";
 import { todayInIndia } from "@/lib/dates";
@@ -66,7 +66,11 @@ export default async function JobsPage({ searchParams }: Props) {
               </Link>
             </div>
           )}
-          <Pagination filters={filters} totalPages={results.totalPages} />
+          <Pagination
+            page={filters.page}
+            totalPages={results.totalPages}
+            href={(page) => jobsHref({ ...filters, page })}
+          />
         </Results>
       </div>
     </FilterProvider>

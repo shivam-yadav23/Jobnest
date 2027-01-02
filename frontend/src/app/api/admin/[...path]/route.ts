@@ -33,7 +33,7 @@ async function forward(request: NextRequest, { params }: Context): Promise<Respo
     return problem(502, "The server is not responding. Wait a minute, then try again.");
   }
 
-  if (answer.ok && request.method !== "GET" && path[0] === "jobs") revalidateTag(JOBS_TAG, { expire: 0 });
+  if (answer.ok && request.method !== "GET" && (path[0] === "jobs" || path[0] === "updates")) revalidateTag(JOBS_TAG, { expire: 0 });
 
   const responseHeaders = new Headers({ "Cache-Control": "no-store" });
   const contentType = answer.headers.get("content-type");

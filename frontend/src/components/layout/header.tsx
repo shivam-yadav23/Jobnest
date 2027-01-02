@@ -1,21 +1,18 @@
-import Link from "next/link";
-import { getText } from "@/i18n/server";
 import { HeaderActions } from "./header-actions";
 import { Logo } from "./logo";
+import { MainNav } from "./main-nav";
 
-export async function Header() {
-  const { t } = await getText();
+export function Header() {
   return (
     <header className="border-b border-line bg-surface">
-      <div className="wrap flex h-16 md:h-[4.5rem] items-center gap-1 sm:gap-3">
+      <div className="wrap flex h-16 items-center gap-1 sm:gap-3 md:h-[4.5rem]">
         <Logo />
-        <nav className="-mr-2 ml-auto flex items-center sm:mr-0 sm:gap-1" aria-label={t.jobs}>
-          <Link href="/jobs" className="hidden min-h-11 items-center rounded-lg bg-soft px-4 font-semibold hover:underline sm:flex">
-            {t.allJobs}
-          </Link>
+        <MainNav className="ml-4 max-lg:hidden" />
+        <div className="-mr-2 ml-auto flex items-center sm:mr-0 sm:gap-1">
           <HeaderActions />
-        </nav>
+        </div>
       </div>
+      <MainNav className="overflow-x-auto border-t border-line px-1.5 py-1 sm:px-2 lg:hidden" />
     </header>
   );
 }

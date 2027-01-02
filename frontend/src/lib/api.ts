@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
-import type { FilterMeta, JobDetail, JobPage } from "@/types/job";
+import type { FilterMeta, JobDetail, JobPage, Page } from "@/types/job";
+import type { UpdateDetail, UpdateSummary, UpdateType } from "@/types/update";
 import { type JobFilters, NO_FILTERS, toQueryString } from "./filters";
 
 export const API_URL = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
@@ -32,6 +33,20 @@ export function searchJobs(filters: Partial<JobFilters>, size = 20, cached = fal
 
 export const getJob = cache((slug: string): Promise<JobDetail | null> =>
   request<JobDetail>(`/api/jobs/${encodeURIComponent(slug)}`, CACHE_SECONDS),
+);
+
+export function searchUpdates(
+  { type, q = "", page = 1 }: { type?: UpdateType; q?: string; page?: number },
+  size = 20,
+): Promise<Page<UpdateSummary>> {
+  const query = new URLSearchParams({ page: String(page), size: String(size) });
+  if (type) query.set("type", type);
+  if (q) query.set("q", q);
+  return requireData<Page<UpdateSummary>>(`/api/updates?${query}`, q ? 0 : CACHE_SECONDS);
+}
+
+export const getUpdate = cache((slug: string): Promise<UpdateDetail | null> =>
+  request<UpdateDetail>(`/api/updates/${encodeURIComponent(slug)}`, CACHE_SECONDS),
 );
 
 export const getFilterMeta = cache((): Promise<FilterMeta> => requireData<FilterMeta>("/api/meta/filters"));

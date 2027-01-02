@@ -2,11 +2,13 @@ import Link from "next/link";
 import { getText } from "@/i18n/server";
 import { todayInIndia } from "@/lib/dates";
 import { OWNER, SITE_NAME } from "@/lib/site";
+import { UPDATE_PATHS, UPDATE_TYPES } from "@/lib/updates";
 
 export async function Footer() {
   const { t } = await getText();
   const links = [
     { href: "/jobs", label: t.allJobs },
+    ...UPDATE_TYPES.map((type) => ({ href: UPDATE_PATHS[type], label: t.updates[type].title })),
     { href: "/about", label: t.about },
     { href: "/contact", label: t.contact },
     { href: "/disclaimer", label: t.disclaimer },

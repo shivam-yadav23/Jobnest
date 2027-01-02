@@ -17,7 +17,10 @@ export default async function PanelLayout({ children }: { children: ReactNode })
           <Logo />
           <nav aria-label="Admin" className="ml-auto flex items-center">
             <Link href="/admin/jobs" className={LINK}>
-              Manage jobs
+              Jobs
+            </Link>
+            <Link href="/admin/updates" className={LINK}>
+              Exam updates
             </Link>
             <a href="/" target="_blank" rel="noopener" className={`${LINK} max-sm:hidden`}>
               View site

@@ -33,11 +33,14 @@ export function jobPostingData(job: JobDetail) {
 }
 
 export function breadcrumbData(job: JobDetail) {
-  const steps = [
+  return breadcrumbs([
     { name: "Jobs", path: "/jobs" },
     { name: `${job.category.nameEn} jobs`, path: `/jobs?category=${job.category.code}` },
     { name: job.title, path: `/jobs/${job.slug}` },
-  ];
+  ]);
+}
+
+export function breadcrumbs(steps: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

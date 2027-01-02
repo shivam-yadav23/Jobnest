@@ -30,8 +30,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(exception, problem, headers, status, request);
     }
 
-    @ExceptionHandler(JobNotFoundException.class)
-    ProblemDetail handleNotFound(JobNotFoundException exception) {
+    @ExceptionHandler({JobNotFoundException.class, ExamUpdateNotFoundException.class})
+    ProblemDetail handleNotFound(RuntimeException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
@@ -49,7 +49,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail handleConflict(DataIntegrityViolationException exception) {
         logger.warn("Rejected by a database constraint", exception);
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "This conflicts with an existing job. Please check it and try again.");
+                "This conflicts with an existing entry. Please check it and try again.");
     }
 
     @ExceptionHandler(AuthenticationException.class)

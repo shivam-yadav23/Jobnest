@@ -39,13 +39,15 @@ export interface JobDetail extends JobSummary {
   relatedJobs: JobSummary[];
 }
 
-export interface JobPage {
-  items: JobSummary[];
+export interface Page<T> {
+  items: T[];
   page: number;
   size: number;
   totalItems: number;
   totalPages: number;
 }
+
+export type JobPage = Page<JobSummary>;
 
 export interface FilterMeta {
   totalJobs: number;
