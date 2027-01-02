@@ -7,7 +7,7 @@ import { UPDATE_ICONS, UPDATE_PATHS, UPDATE_TYPES } from "@/lib/updates";
 import type { UpdateSummary, UpdateType } from "@/types/update";
 import { Panel } from "./panel";
 
-const SHOWN = 5;
+const SHOWN = 20;
 
 export async function ExamUpdates() {
   const [{ t }, ...lists] = await Promise.all([getText(), ...UPDATE_TYPES.map(latest)]);
@@ -20,7 +20,9 @@ export async function ExamUpdates() {
           <Panel key={type} title={text.title} icon={UPDATE_ICONS[type]}>
             {updates.length > 0 ? (
               <>
-                <UpdateList updates={updates} compact />
+                <div className="scroll-box max-h-[28rem] lg:max-h-[34rem]" role="region" aria-label={text.title} tabIndex={0}>
+                  <UpdateList updates={updates} compact />
+                </div>
                 <Link
                   href={UPDATE_PATHS[type]}
                   className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-control px-4 font-semibold hover:border-ink"

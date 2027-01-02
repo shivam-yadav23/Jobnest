@@ -48,14 +48,13 @@ export function JobCard({ job, today, heading: Title = "h3" }: { job: JobSummary
   );
 }
 
-export function JobGrid({ jobs, today, heading, single = false }: {
+export function JobGrid({ jobs, today, heading }: {
   jobs: JobSummary[];
   today: string;
   heading?: Heading;
-  single?: boolean;
 }) {
   return (
-    <ul className={`grid grid-cols-1 gap-2.5 ${single ? "" : "lg:grid-cols-2 lg:gap-3 2xl:grid-cols-3"}`}>
+    <ul className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
       {jobs.map((job) => (
         <li key={job.slug}>
           <JobCard job={job} today={today} heading={heading} />

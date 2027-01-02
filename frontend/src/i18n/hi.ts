@@ -26,8 +26,6 @@ export const hi: Dictionary = {
   jobUpdates: "नौकरी अपडेट",
   latestAndClosing: "नई और जल्द बंद होने वाली",
   latestAndClosingText: "नई नौकरियां देखें या पहले वे जिनकी आखिरी तारीख पास है।",
-  latestJobsText: "हाल ही में जोड़ी गई",
-  closingSoonText: "आखिरी तारीख के अनुसार",
   noJobsYet: "नई नौकरियां जुड़ते ही यहां दिखेंगी।",
   nothingClosing: "अगले 7 दिनों में कोई नौकरी बंद नहीं हो रही है।",
   seeByLastDate: "आखिरी तारीख के क्रम में सभी नौकरियां देखें",

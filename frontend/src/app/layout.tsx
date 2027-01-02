@@ -29,7 +29,7 @@ const hindi = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME}: govt and private jobs in India`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME}: Sarkari jobs and results`, template: `%s | ${SITE_NAME}` },
   description:
     "Search govt and private jobs by category, qualification, state and last date. Free, with no login needed.",
   applicationName: SITE_NAME,

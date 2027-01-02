@@ -24,8 +24,6 @@ export const en = {
   jobUpdates: "Job updates",
   latestAndClosing: "Latest and closing soon",
   latestAndClosingText: "Explore new listings or start with the nearest deadlines.",
-  latestJobsText: "Recently posted openings",
-  closingSoonText: "Deadlines by date",
   noJobsYet: "New jobs will appear here as soon as they are added.",
   nothingClosing: "No jobs are closing in the next 7 days.",
   seeByLastDate: "See all jobs by last date",

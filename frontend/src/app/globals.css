@@ -214,6 +214,26 @@
   color: var(--c-ink);
 }
 
+/* Styled so that the bar stays visible on computers that hide scrollbars. */
+@utility scroll-box {
+  overflow-y: auto;
+  padding-right: 0.75rem;
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 1rem;
+    background: var(--c-soft);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 1rem;
+    background: var(--c-control);
+  }
+}
+
 .sheet {
   margin: auto 0 0;
   width: 100%;

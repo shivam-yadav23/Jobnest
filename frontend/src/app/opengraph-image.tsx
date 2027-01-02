@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Naukriwale: govt and private jobs in India";
+export const alt = "Naukriwale: Sarkari jobs and results";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,7 +13,7 @@ export default function OpenGraphImage() {
       }}
     >
       <div style={{ fontSize: 132, fontWeight: 700, color: "#ffcb05" }}>Naukriwale</div>
-      <div style={{ fontSize: 52, marginTop: 12 }}>Govt and private jobs in India</div>
+      <div style={{ fontSize: 52, marginTop: 12 }}>Sarkari jobs and results</div>
       <div style={{ fontSize: 36, marginTop: 40 }}>Free to use. No login needed.</div>
     </div>,
     size,
